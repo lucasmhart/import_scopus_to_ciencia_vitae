@@ -194,14 +194,16 @@ def get_entry_title(page, index):
 def edit_entry(page, index):
     """Click actions → Edit for the entry at the given index."""
     acoes_id = f"f_producoes:producoes_dt:{index}:acoes"
+    menu_id = f"{acoes_id}-menu"
+
     page.click(by_id(acoes_id))
     wait_for_ajax(page)
     time.sleep(0.5)
 
-    edit_btn = page.locator(
-        '.ui-menuitem-text:has-text("Edit"), '
-        '.ui-menuitem-link:has-text("Edit")'
-    )
+    menu = page.locator(f'[id="{menu_id}"]')
+    menu.wait_for(state="visible", timeout=5000)
+
+    edit_btn = menu.locator('.ui-menuitem-text:has-text("Edit"), .ui-menuitem-link:has-text("Edit")')
     edit_btn.first.click()
     wait_for_ajax(page)
     time.sleep(1)
